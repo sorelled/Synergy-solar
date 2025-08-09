@@ -1,126 +1,90 @@
-import { Zap, Shield, Snowflake, Cpu, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Sun, Shield, Snowflake, Zap } from 'lucide-react';
 
 const Services = () => {
   const services = [
     {
-      icon: Zap,
-      title: "Énergie Solaire",
-      description: "Solutions photovoltaïques complètes pour votre autonomie énergétique",
-      features: [
-        "Installation de panneaux solaires",
-        "Systèmes de stockage d'énergie", 
-        "Maintenance et suivi",
-        "Études de faisabilité"
-      ],
-      color: "from-solar-orange to-solar-orange-light"
+      icon: Sun,
+      title: 'Énergie Solaire',
+      description: 'Installation et maintenance de systèmes photovoltaïques pour particuliers et entreprises',
+      features: ['Générateurs solaires', 'Panneaux photovoltaïques', 'Batteries et onduleurs', 'Maintenance'],
+      color: 'text-primary'
     },
     {
-      icon: Shield,
-      title: "Sécurité & Vidéosurveillance",
-      description: "Systèmes de sécurité avancés pour protéger vos biens",
-      features: [
-        "Caméras de surveillance HD",
-        "Systèmes d'alarme",
-        "Contrôle d'accès",
-        "Monitoring 24/7"
-      ],
-      color: "from-blue-500 to-blue-600"
+      icon: Shield, 
+      title: 'Sécurité & Vidéosurveillance',
+      description: 'Solutions complètes de surveillance et protection pour vos biens',
+      features: ['Caméras solaires 4G', 'Kits vidéosurveillance', 'Caméras IP', 'Monitoring 24/7'],
+      color: 'text-blue-500'
     },
     {
       icon: Snowflake,
-      title: "Froid & Climatisation",
-      description: "Solutions de climatisation et réfrigération éco-énergétiques",
-      features: [
-        "Climatiseurs solaires",
-        "Systèmes de réfrigération",
-        "Maintenance climatisation",
-        "Optimisation énergétique"
-      ],
-      color: "from-cyan-500 to-blue-500"
+      title: 'Froid et Climatisation',
+      description: 'Appareils de refroidissement économes et écologiques',
+      features: ['Climatiseurs solaires', 'Réfrigérateurs DC', 'Congélateurs', 'Ventilateurs'],
+      color: 'text-cyan-500'
     },
     {
-      icon: Cpu,
-      title: "Électricité Générale",
-      description: "Services électriques complets pour tous vos besoins",
-      features: [
-        "Installation électrique",
-        "Câblage domestique",
-        "Dépannage électrique",
-        "Mise aux normes"
-      ],
-      color: "from-primary to-primary-light"
+      icon: Zap,
+      title: 'Électricité Générale',
+      description: 'Services électriques et vente d\'équipements pour tous vos besoins',
+      features: ['Contrôle électrique', 'Électroménager', 'Matériel électrique', 'Installation'],
+      color: 'text-amber-500'
     }
   ];
 
   return (
-    <section id="services" className="py-20 bg-secondary/30">
+    <section id="services" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
-        {/* Section header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-solar-orange/10 text-solar-orange mb-4">
-            <span className="text-sm font-medium">Nos Services</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-            Solutions Complètes
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Améliorez votre indépendance énergétique et réduisez vos coûts avec Synergy Solar. 
-            Nos services apportent des solutions vertes et adaptées à vos besoins.
+          <h2 className="text-4xl font-bold mb-4">Nos Services</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Des solutions complètes pour répondre à tous vos besoins énergétiques et technologiques
           </p>
         </div>
 
-        {/* Services grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {services.map((service, index) => (
-            <Card key={index} className="group hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0 overflow-hidden">
-              <CardHeader className="pb-4">
-                <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${service.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <service.icon className="w-8 h-8 text-white" />
-                </div>
-                <CardTitle className="text-2xl text-primary mb-2">{service.title}</CardTitle>
-                <CardDescription className="text-base text-muted-foreground">
-                  {service.description}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 mb-6">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center text-sm text-muted-foreground">
-                      <div className="w-2 h-2 bg-solar-orange rounded-full mr-3"></div>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Button 
-                  variant="outline" 
-                  className="group-hover:border-solar-orange group-hover:text-solar-orange transition-colors"
-                >
-                  En savoir plus
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {services.map((service, index) => {
+            const IconComponent = service.icon;
+            return (
+              <Card key={index} className="group hover:shadow-warm transition-all duration-300 hover:-translate-y-2">
+                <CardHeader className="text-center">
+                  <div className="mx-auto w-16 h-16 bg-gradient-solar rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <IconComponent className={`w-8 h-8 text-primary-foreground`} />
+                  </div>
+                  <CardTitle className="text-xl">{service.title}</CardTitle>
+                  <CardDescription>{service.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 mb-6">
+                    {service.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-center text-sm">
+                        <div className="w-2 h-2 bg-primary rounded-full mr-3"></div>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button 
+                    variant="outline" 
+                    className="w-full"
+                    onClick={() => window.open(`https://wa.me/+33123456789?text=Bonjour, je souhaite en savoir plus sur vos services: ${service.title}`, '_blank')}
+                  >
+                    En savoir plus
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
-        {/* Quality assurance section */}
-        <div className="bg-gradient-hero rounded-2xl p-8 md:p-12 text-center text-white">
-          <h3 className="text-3xl font-bold mb-4">
-            Pourquoi choisir Synergy Solar ?
-          </h3>
-          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-            Notre engagement : vous fournir des solutions énergétiques durables, 
-            fiables et adaptées à vos besoins spécifiques.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {["Autonomie", "Économique", "Durable", "Fiable"].map((quality, index) => (
-              <div key={index} className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                <div className="text-2xl font-bold text-solar-orange mb-2">{quality}</div>
-              </div>
-            ))}
-          </div>
+        <div className="text-center mt-12">
+          <Button 
+            size="lg"
+            onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            Voir tous nos produits
+          </Button>
         </div>
       </div>
     </section>

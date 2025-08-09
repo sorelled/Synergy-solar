@@ -1,106 +1,115 @@
-import { useState } from "react";
-import { Menu, X, Phone, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import synergyLogo from "@/assets/synergy-solar-logo.png";
+import { useState } from 'react';
+import { Menu, X, Sun, Phone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navItems = [
-    { label: "Accueil", href: "#accueil" },
-    { label: "Services", href: "#services" },
-    { label: "Produits", href: "#produits" },
-    { label: "Contact", href: "#contact" },
+  const navigation = [
+    { name: 'Accueil', href: '#home' },
+    { name: 'Services', href: '#services' },
+    { name: 'Produits', href: '#products' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className="fixed top-0 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50 border-b">
       <div className="container mx-auto px-4">
-        {/* Top contact bar */}
-        <div className="hidden md:flex items-center justify-end py-2 text-sm text-muted-foreground border-b border-border/50">
-          <div className="flex items-center space-x-6">
-            <a href="tel:+237694075121" className="flex items-center space-x-2 hover:text-solar-orange transition-colors">
-              <Phone className="w-4 h-4" />
-              <span>+237 694 07 51 21</span>
-            </a>
-            <a href="mailto:info@synergysolar.cm" className="flex items-center space-x-2 hover:text-solar-orange transition-colors">
-              <Mail className="w-4 h-4" />
-              <span>info@synergysolar.cm</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Main navigation */}
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <img src={synergyLogo} alt="Synergy Solar" className="w-12 h-12" />
-            <div>
-              <h1 className="text-xl font-bold text-primary">Synergy Solar</h1>
-              <p className="text-xs text-muted-foreground">Solutions Énergétiques</p>
-            </div>
+            <img 
+              src="/lovable-uploads/0e997fac-bc3d-4391-b656-79d1a2efe955.png" 
+              alt="Synergy Solar" 
+              className="h-12 w-12"
+            />
+            <span className="text-xl font-bold bg-gradient-solar bg-clip-text text-transparent">
+              Synergy Solar
+            </span>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+            {navigation.map((item) => (
               <a
-                key={item.label}
+                key={item.name}
                 href={item.href}
-                className="text-foreground hover:text-solar-orange transition-colors font-medium"
+                className="text-foreground hover:text-primary transition-colors"
               >
-                {item.label}
+                {item.name}
               </a>
             ))}
           </nav>
 
-          {/* CTA Button */}
+          {/* Contact Button */}
           <div className="hidden md:flex items-center space-x-4">
             <Button 
               variant="outline" 
-              className="border-solar-orange text-solar-orange hover:bg-solar-orange hover:text-white"
+              size="sm"
+              onClick={() => window.open('https://wa.me/+33123456789', '_blank')}
             >
-              Devis Gratuit
+              <Phone className="w-4 h-4 mr-2" />
+              Contact
             </Button>
-            <Button className="bg-gradient-solar text-white hover:shadow-solar">
-              Contactez-nous
+            <Button 
+              size="sm"
+              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              <Sun className="w-4 h-4 mr-2" />
+              Nos Services
             </Button>
           </div>
 
           {/* Mobile menu button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </Button>
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border">
-            <nav className="flex flex-col space-y-4">
-              {navItems.map((item) => (
+          <div className="md:hidden">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+              {navigation.map((item) => (
                 <a
-                  key={item.label}
+                  key={item.name}
                   href={item.href}
-                  className="text-foreground hover:text-solar-orange transition-colors font-medium py-2"
+                  className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  {item.label}
+                  {item.name}
                 </a>
               ))}
-              <div className="flex flex-col space-y-2 pt-4">
-                <Button variant="outline" className="border-solar-orange text-solar-orange">
-                  Devis Gratuit
+              <div className="pt-4 space-y-2">
+                <Button 
+                  variant="outline" 
+                  className="w-full"
+                  onClick={() => {
+                    window.open('https://wa.me/+33123456789', '_blank');
+                    setIsMenuOpen(false);
+                  }}
+                >
+                  <Phone className="w-4 h-4 mr-2" />
+                  Contact
                 </Button>
-                <Button className="bg-gradient-solar text-white">
-                  Contactez-nous
+                <Button 
+                  className="w-full"
+                  onClick={() => {
+                    document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+                    setIsMenuOpen(false);
+                  }}
+                >
+                  <Sun className="w-4 h-4 mr-2" />
+                  Nos Services
                 </Button>
               </div>
-            </nav>
+            </div>
           </div>
         )}
       </div>
